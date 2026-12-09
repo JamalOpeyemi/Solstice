@@ -113,6 +113,7 @@ a{color:inherit;text-decoration:none}
   background:radial-gradient(ellipse 55% 60% at 66% 52%,#3a2214 0%,#1c120c 45%,#0f0b09 100%)}
 .aframe::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 30% 22% at 66% 50%,rgba(255,140,60,.16),rgba(255,140,60,0) 70%)}
 .aleft{position:absolute;left:4.5%;top:50%;transform:translateY(-50%);width:30%;max-width:400px;z-index:5}
+@media (max-height:700px) and (min-aspect-ratio:1/1){.aleft{top:calc(50% + 40px)}.mframe .dcard{min-height:96px;padding:14px 16px}}
 .ah{position:relative;height:2.3em;font-size:clamp(26px,2.9vw,46px);line-height:1.12;margin-top:14px}
 .ah .hl{position:absolute;inset:0;overflow:hidden}
 .ah .hl span{display:block;will-change:transform}
@@ -206,7 +207,7 @@ a{color:inherit;text-decoration:none}
 .xcopy{width:min(300px,26%);font-size:14px;line-height:1.6;color:rgba(244,237,228,.72);margin-top:8px}
 .xcopy.small{font-size:12px;color:rgba(244,237,228,.5)}
 /* collection */
-.cpage,.tpage,.dpage,.mpage{height:100vh;height:100svh;padding:12px}
+.cpage,.mpage{height:100vh;height:100svh;padding:12px}
 .cframe,.tframe,.dframe{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden;isolation:isolate;background:#0d0b0a;display:flex;flex-direction:column;gap:clamp(20px,4vh,40px);padding:clamp(96px,13vh,120px) 4.5% clamp(24px,5vh,48px)}
 .crow{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.2vw,20px)}
 .ccard{display:flex;flex-direction:column;min-height:0;padding:clamp(12px,1.3vw,20px);border-radius:20px;background:rgba(244,237,228,.03);border:1px solid var(--line);transition:border-color .45s,background .45s}
@@ -223,6 +224,7 @@ a{color:inherit;text-decoration:none}
 .cdots{display:flex;gap:8px;margin-top:clamp(10px,1.8vh,16px)}
 .cdots .d{width:12px;height:12px;border-radius:50%;border:0;cursor:pointer;box-shadow:0 0 0 1px rgba(244,237,228,.25);transition:box-shadow .3s}
 .cdots .d0{background:#e9883f}.cdots .d1{background:#26221f}.cdots .d2{background:#e9ece9}
+.cfor{margin-left:6px;align-self:center;font-size:12px;color:rgba(244,237,228,.55)}
 .cdots .d.on{box-shadow:0 0 0 2px #0d0b0a,0 0 0 3.5px var(--gold)}
 .cfoot{display:flex;justify-content:space-between;align-items:center;margin-top:clamp(12px,2.4vh,22px)}
 .cfoot span{font-size:clamp(14px,1.1vw,17px)}
@@ -233,38 +235,22 @@ a{color:inherit;text-decoration:none}
 .ccard.on .bag i{background:var(--ink);color:var(--cream)}
 .bag:hover i{transform:rotate(-45deg)}
 /* athletes */
-.brow{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.2vw,20px)}
-.bcard{display:flex;flex-direction:column;min-height:0;padding:14px;border-radius:20px;background:rgba(244,237,228,.03);border:1px solid var(--line)}
-.btint{position:relative;flex:0 0 56%;min-height:0;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,var(--a) 0%,var(--b) 58%,var(--g) 60%,#0b0705 100%);background-size:100% 118%;background-position:50% 0;transition:background-position 1.4s cubic-bezier(.2,.8,.2,1)}
-.bsun{position:absolute;left:72%;top:58%;width:43%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fffaf0 0%,rgba(255,217,153,.85) 25%,rgba(255,179,102,0) 70%);opacity:.9;transition:transform 1.4s cubic-bezier(.2,.8,.2,1),opacity 1.4s}
-.bhz{position:absolute;left:0;right:0;top:60%;height:1px;background:rgba(255,255,255,.25)}
-.bcard:hover .btint{background-position:50% 100%}
-.bcard:hover .bsun{transform:translate(-50%,-40%) scale(1.18);opacity:1}
-.bbody{flex:1;display:flex;flex-direction:column;padding:20px 6px 4px;min-height:0}
-.bi{font-family:Michroma,sans-serif;font-size:10px;letter-spacing:.14em;color:var(--gold)}
-.bbody b{font-family:Michroma,sans-serif;font-weight:400;font-size:clamp(13px,1.1vw,16px);letter-spacing:.04em;margin-top:8px}
-.bbody p{margin-top:8px;font-size:12px;line-height:1.5;color:rgba(244,237,228,.6)}
-.blens{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:rgba(244,237,228,.06);border:1px solid rgba(244,237,228,.12);font-size:11px;font-weight:500;color:rgba(244,237,228,.85)}
-.blens i{width:10px;height:10px;border-radius:50%}
 /* in motion */
 .mframe{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden;isolation:isolate;background:#000}
 #spin{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mshade{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.7));pointer-events:none}
-.mtext{position:absolute;left:30px;bottom:34px;z-index:5}
+.mshade{display:none}
+.mtext{position:absolute;left:52px;top:clamp(96px,14vh,128px);z-index:5}
 .mtag{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-family:Michroma,sans-serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
 .mtag i{width:0;height:0;border-left:7px solid var(--molten);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
-.mh{font-size:clamp(34px,5.2vw,82px);line-height:1.04;margin-top:18px}
+.mh{font-size:clamp(28px,min(3.2vw,5.6vh),50px);line-height:1.1;margin-top:16px}
 .mh .hl{display:block;overflow:hidden;padding-bottom:.06em}.mh .hl span{display:block}
 .mtext p{margin-top:14px;font-size:14px;color:rgba(244,237,228,.8)}
-.mbar{position:absolute;right:30px;bottom:44px;z-index:5;width:220px;height:2px;border-radius:2px;background:rgba(244,237,228,.18);overflow:hidden}
+.mbar{position:absolute;right:52px;top:clamp(118px,16.5vh,150px);z-index:5;width:220px;height:2px;border-radius:2px;background:rgba(244,237,228,.18);overflow:hidden}
 .mbar i{display:block;height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
 /* details */
 .dframe{background:#050403}
 .dframe .xhead{position:relative;z-index:4}
-.dstage{position:absolute;left:50%;top:50%;width:min(52%,110vh);aspect-ratio:1600/639;transform:translate(-50%,-50%);z-index:1;pointer-events:none}
-.dstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform}
-.dglow{position:absolute;left:15%;right:15%;top:20%;bottom:15%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,120,40,.22),rgba(255,106,26,0));filter:blur(10px)}
-.drow{position:absolute;left:30px;right:30px;bottom:28px;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mframe .drow{position:absolute;left:30px;right:30px;bottom:28px;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .dcard{display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(110px,16vh,150px);padding:18px 20px;border-radius:18px;background:rgba(244,237,228,.05);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .dcard span{font-family:Michroma,sans-serif;font-size:10px;color:var(--gold);letter-spacing:.14em}
 .dcard b{display:block;font-family:Michroma,sans-serif;font-weight:400;font-size:clamp(14px,1.2vw,18px);margin-top:auto}
@@ -289,23 +275,19 @@ a{color:inherit;text-decoration:none}
   .feat{left:14px;right:14px;width:auto;bottom:150px}
   .lead{left:14px;right:14px;bottom:14px}
   .buy{align-self:stretch;justify-content:space-between}
-  .cpage,.tpage{height:auto}
+  .cpage{height:auto}
   .cframe,.tframe{height:auto;padding:96px 0 20px;gap:22px}
   .cframe .xhead,.tframe .xhead{padding:0 16px}
   .xcopy{display:none}
-  .crow,.brow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 16px;scrollbar-width:none}
-  .crow::-webkit-scrollbar,.brow::-webkit-scrollbar{display:none}
+  .crow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 16px;scrollbar-width:none}
+  .crow::-webkit-scrollbar{display:none}
   .ccard{flex:0 0 82%;scroll-snap-align:center;padding:14px}
   .cimg{flex:none;aspect-ratio:16/10}
-  .bcard{flex:0 0 72%;scroll-snap-align:center}
-  .btint{flex:none;aspect-ratio:278/220}
-  .bbody{min-height:150px}
   .tframe .xcopy.small{display:block;width:auto;margin:0}
   .tframe .xhead{flex-direction:column;gap:10px}
-  .mtext{left:16px;right:16px;bottom:60px}.mbar{left:16px;right:16px;width:auto;bottom:32px}
+  .mtext{left:16px;right:16px;top:88px}.mbar{left:16px;right:16px;width:auto;top:auto;bottom:226px}
   .dframe{padding:96px 16px 16px}
-  .dstage{width:104%;top:44%}
-  .drow{left:14px;right:14px;bottom:14px;grid-template-columns:repeat(2,1fr);gap:8px}
+  .mframe .drow{left:14px;right:14px;bottom:14px;grid-template-columns:repeat(2,1fr);gap:8px}
   .dcard{min-height:96px;padding:12px 14px}
   .toast{bottom:18px}
 }
@@ -328,7 +310,7 @@ a{color:inherit;text-decoration:none}
         <span class="mi">SOLSTICE</span>
       </a>
       <nav class="nav" aria-label="Main"><span class="pill" aria-hidden="true"></span>
-        <a class="on" href="#">Home</a><a href="#">Collection</a><a href="#">Technology</a><a href="#">Sports</a>
+        <a class="on" href="#">Home</a><a href="#">Collection</a><a href="#">Technology</a><a href="#">Details</a>
       </nav>
       <a class="cta" href="#">Try them on <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
     </header>
@@ -432,7 +414,7 @@ a{color:inherit;text-decoration:none}
         <div class="cbody">
           <div class="cname"><b class="mi">Sunset</b><span class="badge">Bestseller</span></div>
           <p>Liquid chrome · Polarised orange</p>
-          <div class="cdots"><button class="d d0 on" aria-label="Sunset"></button><button class="d d1" aria-label="Midnight"></button><button class="d d2" aria-label="Glacier"></button></div>
+          <div class="cdots"><button class="d d0 on" aria-label="Sunset"></button><button class="d d1" aria-label="Midnight"></button><button class="d d2" aria-label="Glacier"></button><span class="cfor">Built for trail &amp; climbing</span></div>
           <div class="cfoot"><span class="mi">RM 649</span><button class="bag">Add to bag <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></button></div>
         </div>
       </article>
@@ -441,7 +423,7 @@ a{color:inherit;text-decoration:none}
         <div class="cbody">
           <div class="cname"><b class="mi">Midnight</b></div>
           <p>Black titanium · Smoke lens</p>
-          <div class="cdots"><button class="d d0" aria-label="Sunset"></button><button class="d d1 on" aria-label="Midnight"></button><button class="d d2" aria-label="Glacier"></button></div>
+          <div class="cdots"><button class="d d0" aria-label="Sunset"></button><button class="d d1 on" aria-label="Midnight"></button><button class="d d2" aria-label="Glacier"></button><span class="cfor">Built for road cycling</span></div>
           <div class="cfoot"><span class="mi">RM 649</span><button class="bag">Add to bag <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></button></div>
         </div>
       </article>
@@ -450,34 +432,15 @@ a{color:inherit;text-decoration:none}
         <div class="cbody">
           <div class="cname"><b class="mi">Glacier</b></div>
           <p>Pearl white · Ice-blue mirror</p>
-          <div class="cdots"><button class="d d0" aria-label="Sunset"></button><button class="d d1" aria-label="Midnight"></button><button class="d d2 on" aria-label="Glacier"></button></div>
+          <div class="cdots"><button class="d d0" aria-label="Sunset"></button><button class="d d1" aria-label="Midnight"></button><button class="d d2 on" aria-label="Glacier"></button><span class="cfor">Built for surfing</span></div>
           <div class="cfoot"><span class="mi">RM 699</span><button class="bag">Add to bag <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></button></div>
         </div>
       </article>
     </div>
   </section>
 </div>
-<div class="tpage" id="sports">
-  <section class="tframe" aria-label="Built for">
-    <div class="xhead">
-      <div><span class="cap gold">Built for</span>
-        <h2 class="xh mi"><span class="hl"><span>Built for the</span></span><span class="hl"><span>last hour of light.</span></span></h2></div>
-      <p class="xcopy small">Four kinds of last light. A lens tuned for each.</p>
-    </div>
-    <div class="brow">
-      <article class="bcard"><div class="btint" style="--a:#F6C27A;--b:#D9893F;--g:#4A2A16" aria-hidden="true"><i class="bsun"></i><i class="bhz"></i></div>
-        <div class="bbody"><span class="bi">01</span><b>TRAIL RUNNING</b><p>Low sun, dust, shifting shade.</p><span class="blens"><i style="background:#E9883F"></i>Sunset lens</span></div></article>
-      <article class="bcard"><div class="btint" style="--a:#E07A35;--b:#8A3B1D;--g:#1D120D" aria-hidden="true"><i class="bsun"></i><i class="bhz"></i></div>
-        <div class="bbody"><span class="bi">02</span><b>ROAD CYCLING</b><p>Flat glare off the tarmac, light that changes every corner.</p><span class="blens"><i style="background:#2B2724;box-shadow:inset 0 0 0 1px rgba(244,237,228,.4)"></i>Midnight lens</span></div></article>
-      <article class="bcard"><div class="btint" style="--a:#FFF1D6;--b:#F5B56A;--g:#2F6F8A" aria-hidden="true"><i class="bsun"></i><i class="bhz"></i></div>
-        <div class="bbody"><span class="bi">03</span><b>SURFING</b><p>Glare off the water from every angle.</p><span class="blens"><i style="background:#9FD3FF"></i>Glacier lens</span></div></article>
-      <article class="bcard"><div class="btint" style="--a:#FFB066;--b:#C4482A;--g:#4A160F" aria-hidden="true"><i class="bsun"></i><i class="bhz"></i></div>
-        <div class="bbody"><span class="bi">04</span><b>CLIMBING</b><p>Red rock throwing hard light back at you.</p><span class="blens"><i style="background:#E9883F"></i>Sunset lens</span></div></article>
-    </div>
-  </section>
-</div>
-<div class="mpage">
-  <section class="mframe" aria-label="In motion">
+<div class="mpage" id="details">
+  <section class="mframe" aria-label="The details">
     <canvas id="spin" role="img" aria-label="SOLSTICE Sunset turning as you scroll"></canvas>
     <div class="mshade"></div>
     <div class="mtext">
@@ -486,15 +449,6 @@ a{color:inherit;text-decoration:none}
       <p>Locked on at 8° wrap. Still there at the finish line.</p>
     </div>
     <div class="mbar" aria-hidden="true"><i></i></div>
-  </section>
-</div>
-<div class="dpage">
-  <section class="dframe" aria-label="The details">
-    <div class="xhead">
-      <div><span class="cap gold">The details</span>
-        <h2 class="xh mi"><span class="hl"><span>Everything</span></span><span class="hl"><span>in the box.</span></span></h2></div>
-    </div>
-    <div class="dstage"><div class="dglow"></div><img src="img/glasses.webp" alt="SOLSTICE Sunset: liquid titanium frame with polarised orange lens" width="1600" height="639" loading="lazy"></div>
     <div class="drow">
       <div class="dcard"><span>01</span><b>Free shipping</b><p>Across Malaysia · 2–4 days</p></div>
       <div class="dcard"><span>02</span><b>2-year warranty</b><p>Frame and lenses</p></div>
@@ -573,8 +527,8 @@ a{color:inherit;text-decoration:none}
     gsap.set(product, {transformOrigin: (.476*100)+'% '+(.63*100)+'%'});
     var af = document.querySelector('.aframe'), st = document.querySelector('.astage');
     var aw = fw, ah = fh, aland = aw > ah * 1.1;
-    var W = aland ? Math.min(aw * .37, ah * .64) : aw * .62;
-    var cx = aland ? aw * .655 : aw * .5, cy = aland ? ah * .54 : ah * .62;
+    var W = aland ? Math.min(aw * .37, ah * .6) : aw * .62;
+    var cx = aland ? aw * .655 : aw * .5, cy = aland ? ah * .52 : ah * .62;
     st.style.setProperty('--W', W + 'px');
     st.style.left = (cx - W/2) + 'px'; st.style.top = (cy - W*.3076/2) + 'px';
     var sf = document.querySelector('.sframe'), sb = document.querySelector('.sbox');
@@ -671,9 +625,7 @@ a{color:inherit;text-decoration:none}
     buildAnatomy();
     buildSpecs();
     buildCollection();
-    buildAthletes();
     buildMotion();
-    buildDetails();
     buildFinal();
     buildNav();
     ScrollTrigger.refresh();
@@ -779,20 +731,15 @@ a{color:inherit;text-decoration:none}
     document.querySelectorAll('.bag').forEach(function(b){ b.addEventListener('click', function(){ toast('Concept page: the bag isn’t live.'); }); });
   }
 
-  /* 06 built for: the cards rise in; hover moves the light (CSS) */
-  function buildAthletes(){
-    headIn('.tpage');
-    gsap.fromTo('.bcard', {y:80, autoAlpha:0}, {y:0, autoAlpha:1, duration:1.1, stagger:.09, ease:'power3.out', scrollTrigger:{trigger:'.tpage', start:'top 45%', toggleActions:'play none none reverse'}});
-  }
-
-  /* 07 in motion: pinned; your scroll turns the glasses (frame sequence on a canvas) */
+  /* 06 the details: pinned; your scroll turns the glasses (frame sequence on a canvas) and reveals the four promises */
   function buildMotion(){
-    var cv = document.getElementById('spin'), ctx = cv.getContext('2d'), N = 78, frames = [], cur = 0, want = 0, started = false;
+    var cv = document.getElementById('spin'), mtext = document.querySelector('.mtext'), drow = document.querySelector('.mframe .drow'), ctx = cv.getContext('2d'), N = 78, frames = [], cur = 0, want = 0, started = false;
     var dir = function(){ return isMob() ? 'spin-m/' : 'spin-d/'; };
     function size(){ var r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); draw(cur, true); }
     function nearest(i){ for (var k = 0; k < N; k++) { if (frames[i - k] && frames[i - k].ok) return frames[i - k]; if (frames[i + k] && frames[i + k].ok) return frames[i + k]; } return null; }
     function draw(i, force){ if (!force && i === cur) return; cur = i; var f = nearest(i); if (!f) return; var W = cv.width, H = cv.height, mob = isMob();
-      var dw = mob ? W * 1.12 : Math.min(W * .62, H * 1.25), dh = dw * 640 / 1080, x = (W - dw) / 2, y = H * (mob ? .4 : .38) - dh * .5;
+      var cr = cv.getBoundingClientRect(), k = W / cr.width, tb = (mtext.getBoundingClientRect().bottom - cr.top) * k, ct = (drow.getBoundingClientRect().top - cr.top) * k, band = Math.max(ct - tb, H * .25);
+      var dh = Math.min((mob ? W * 1.08 : W * .6) * 640 / 1080, band * 1.45), dw = dh * 1080 / 640, x = (W - dw) / 2, y = (tb + ct) / 2 - dh * .5;
       ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.drawImage(f.im, x, y, dw, dh);
       var gt = ctx.createLinearGradient(0, y, 0, y + dh * .22); gt.addColorStop(0, '#000'); gt.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gt; ctx.fillRect(0, y - 2, W, dh * .22 + 2);
       var gb = ctx.createLinearGradient(0, y + dh * .86, 0, y + dh); gb.addColorStop(0, 'rgba(0,0,0,0)'); gb.addColorStop(1, '#000'); ctx.fillStyle = gb; ctx.fillRect(0, y + dh * .86, W, dh * .14 + 2); }
@@ -806,19 +753,14 @@ a{color:inherit;text-decoration:none}
       .to('.mtag', {autoAlpha:1, y:0, duration:.6, ease:'power2.out'})
       .to('.mh .hl span', {yPercent:0, duration:1, stagger:.08, ease:'power3.out'}, '-=.35')
       .to(['.mtext p', '.mbar'], {autoAlpha:1, y:0, duration:.7, stagger:.06, ease:'power2.out'}, '-=.6');
-    var bar = document.querySelector('.mbar i');
-    ScrollTrigger.create({trigger:'.mpage', start:'top top', end:'+=140%', pin:true, scrub:true,
-      onUpdate:function(st){ var p = st.progress; want = Math.round(p * (N - 1)); draw(want); bar.style.transform = 'scaleX(' + p.toFixed(3) + ')'; }});
+    var bar = document.querySelector('.mbar i'), dcards = gsap.utils.toArray('.mframe .dcard'), shown = [], at = [.2, .45, .7, .92];
+    gsap.set(dcards, {autoAlpha:0, y:40});
+    function cards(p){ dcards.forEach(function(c, k){ var on = p >= at[k]; if (on !== !!shown[k]) { shown[k] = on; gsap.to(c, {autoAlpha:on ? 1 : 0, y:on ? 0 : 40, duration:.6, ease:on ? 'power3.out' : 'power2.in', overwrite:true}); } }); }
+    ScrollTrigger.create({trigger:'.mpage', start:'top top', end:'+=170%', pin:true, scrub:true,
+      onUpdate:function(st){ var p = st.progress; want = Math.round(p * (N - 1)); draw(want); bar.style.transform = 'scaleX(' + p.toFixed(3) + ')'; cards(p); }});
   }
 
-    /* 08 details: the product rises in with its glow, the four cards follow */
-  function buildDetails(){
-    headIn('.dpage');
-    gsap.fromTo('.dstage img', {y:90, scale:.82}, {y:0, scale:1, ease:'none', scrollTrigger:{trigger:'.dpage', start:'top bottom', end:'top 10%', scrub:.6}});
-    gsap.fromTo('.dglow', {autoAlpha:0, scale:.6}, {autoAlpha:1, scale:1, ease:'none', scrollTrigger:{trigger:'.dpage', start:'top 70%', end:'top 10%', scrub:.6}});
-    gsap.fromTo('.dcard', {y:50, autoAlpha:0}, {y:0, autoAlpha:1, duration:1, stagger:.08, ease:'power3.out', scrollTrigger:{trigger:'.dpage', start:'top 30%', toggleActions:'play none none reverse'}});
-  }
-
+  
 
   /* final cta: the sun sets as the last section arrives */
   function buildFinal(){
@@ -843,10 +785,10 @@ a{color:inherit;text-decoration:none}
     gsap.to(pill, {x: a.offsetLeft, width: a.offsetWidth, duration: instant ? 0 : .7, ease:'expo.out'});
   }
   function buildNav(){
-    var to = ['.page', '.cpage', '.apage', '.tpage'];
+    var to = ['.page', '.cpage', '.apage', '.mpage'];
     navLinks.forEach(function(a, i){ a.addEventListener('click', function(e){ e.preventDefault(); var el = document.querySelector(to[i]); var h = el.parentNode.classList.contains('pin-spacer') ? el.parentNode : el;
       if (lenis) lenis.scrollTo(i === 0 ? 0 : h, {duration:1.6}); else scrollTo(0, i === 0 ? 0 : h.getBoundingClientRect().top + scrollY); }); });
-    [['.page', 0], ['.apage', 2], ['.spage', 2], ['.cpage', 1], ['.tpage', 3], ['.mpage', 3], ['.dpage', 1], ['.fpage', 1]].forEach(function(d){
+    [['.page', 0], ['.apage', 2], ['.spage', 2], ['.cpage', 1], ['.mpage', 3], ['.fpage', 1]].forEach(function(d){
       var el = document.querySelector(d[0]), host = el.parentNode.classList.contains('pin-spacer') ? el.parentNode : el;
       ScrollTrigger.create({trigger: host, start:'top 50%', end:'bottom 50%', onToggle:function(self){ if (self.isActive) setNav(d[1]); }});
     });
@@ -859,7 +801,7 @@ a{color:inherit;text-decoration:none}
     document.body.appendChild(m);
     var frames = 0, last = performance.now(), worst = 99, lows = 0;
     var where = function(){ var y = innerHeight/2, n = 'hero / lens dive';
-      [['.apage','anatomy'],['.spage','specs'],['.cpage','collection'],['.tpage','sports'],['.mpage','in motion'],['.dpage','details'],['.fpage','final cta']].forEach(function(d){ var e = document.querySelector(d[0]); var h = e.parentNode.classList.contains('pin-spacer') ? e.parentNode : e; if (h.getBoundingClientRect().top < y) n = d[1]; }); return n; };
+      [['.apage','anatomy'],['.spage','specs'],['.cpage','collection'],['.mpage','details'],['.fpage','final cta']].forEach(function(d){ var e = document.querySelector(d[0]); var h = e.parentNode.classList.contains('pin-spacer') ? e.parentNode : e; if (h.getBoundingClientRect().top < y) n = d[1]; }); return n; };
     (function f(t){ frames++; if (t - last >= 500) { var fps = Math.round(frames * 1000 / (t - last)); worst = Math.min(worst, fps); if (fps < 50) lows++;
       m.textContent = 'FPS ' + fps + '   worst ' + worst + '   dips ' + lows + '\n' + where(); frames = 0; last = t; } requestAnimationFrame(f); })(last);
   }
