@@ -652,6 +652,10 @@ a{color:inherit;text-decoration:none}
       .fromTo('.ap-arm-l', {autoAlpha:0, scale:.5, x:0, y:0, rotation:0}, {autoAlpha:1, scale:1, x:function(){ return -(land() ? .45 : .2)*Wd(); }, y:function(){ return (land() ? .5 : .62)*Wd(); }, rotation:-5, duration:.2}, .12)
       .fromTo('.ap-arm-r', {autoAlpha:0, scale:.5, x:0, y:0, rotation:0}, {autoAlpha:1, scale:1, x:function(){ return (land() ? .45 : .2)*Wd(); }, y:function(){ return (land() ? .5 : .82)*Wd(); }, rotation:5, duration:.2}, .13);
     var E = 'sine.inOut', D = .07;
+    /* the left arm swings up on its tip and folds back down as you scroll the tour (restored from the earlier build) */
+    gsap.set('.ap-arm-l', {transformOrigin:'4% 58%'});
+    [[.32, -68], [.40, -12], [.47, -72], [.55, -8], [.62, -64], [.70, -14], [.76, -74], [.81, -5]].forEach(function(k, i, a){
+      var prev = i ? a[i-1][0] : .32; tl.to('.ap-arm-l', {rotation:k[1], duration:Math.max(.04, k[0] - prev), ease:'sine.inOut'}, prev); });
     parts.forEach(function(sel, i){
       var at = .34 + i * .12, others = parts.filter(function(x){ return x !== sel; });
       tl.to(others, {opacity:.25, scale:function(k, el){ return el.classList.contains('ap-lens') ? 1.05 : 1; }, duration:D, ease:E}, at)
